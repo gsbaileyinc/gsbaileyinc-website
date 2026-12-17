@@ -221,6 +221,18 @@ footer{padding:40px var(--gutter) 48px var(--col);font-size:14px;color:var(--ste
   .contact{padding:30px 22px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+body::before{transform:scaleY(var(--vline,1));transform-origin:top}
+.lock::after{transform:scaleX(var(--hline,1));transform-origin:left}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 40px;align-items:center;padding-top:44px;padding-bottom:10px}
+.now h2{font-size:15px;font-weight:700;color:var(--blue);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.now h2::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.18)}
+.now h3{font-size:24px;margin:0 0 8px}.now h3 a{color:inherit;text-decoration:none}.now h3 a:hover{color:var(--blue);text-decoration:underline}
+.now p{color:var(--steel);font-size:16px;margin:0 0 10px;max-width:52ch}
+.now .now-meta{font-size:14px}
+.now-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.now-pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.now-pics a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:760px){.now{grid-template-columns:1fr}}
 </style>
 <style>
 .jp-crumb{font-size:15px;margin:0 0 14px}.jp-crumb a{color:var(--blue)}
@@ -230,6 +242,17 @@ footer{padding:40px var(--gutter) 48px var(--col);font-size:14px;color:var(--ste
 .jp-more{display:flex;flex-wrap:wrap;gap:12px 28px;margin:40px 0 8px;padding-top:18px;border-top:1px solid var(--rule)}
 .jp-more a{color:var(--blue);font-weight:500}
 .jp-cta{margin-top:26px;font-size:17px}
+.ba-note{margin:-6px 0 14px;color:var(--steel);font-size:15px}
+.ba-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 28px;margin-bottom:10px}
+.ba{margin:0}.ba figcaption{margin-top:8px;font-size:15px;color:var(--steel)}
+.ba-frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd;touch-action:pan-y}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-frame::after{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.ba-frame input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-frame:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.ba-tag{position:absolute;bottom:10px;padding:3px 8px;background:rgba(20,28,38,.78);color:#fff;font-size:13px;font-weight:500;pointer-events:none}
+.ba-b{left:10px}.ba-a{right:10px}
 </style>
 </head>
 <body>
@@ -296,6 +319,7 @@ footer{padding:40px var(--gutter) 48px var(--col);font-size:14px;color:var(--ste
 
 <script>
 {
+  document.querySelectorAll('.ba-frame input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--pos',r.value+'%')));
   const P=[["/images/chaffee/01.jpg", "Rebar and vapor barrier ready for the slab"], ["/images/chaffee/02.jpg", "Slab reinforcing in place"], ["/images/chaffee/03.jpg", "Night slab pour"], ["/images/chaffee/04.jpg", "Pump truck placing the slab"], ["/images/chaffee/05.jpg", "Slab pour underway"], ["/images/chaffee/06.jpg", "Ductwork above the ceiling"], ["/images/chaffee/07.jpg", "Ceiling insulation going in"], ["/images/chaffee/08.jpg", "Interior metal stud framing"], ["/images/chaffee/09.jpg", "Serving window in the kitchen wall"], ["/images/chaffee/10.jpg", "HVAC equipment and ductwork"], ["/images/chaffee/11.jpg", "Interior framing and mechanical rough-in"], ["/images/chaffee/12.jpg", "Electrical service"], ["/images/chaffee/13.jpg", "AC condensers on their pad"], ["/images/chaffee/14.jpg", "New concrete walkway"], ["/images/chaffee/15.jpg", "Steel column base"], ["/images/chaffee/16.jpg", "Finished building exterior"], ["/images/chaffee/17.jpg", "Finished hallway"], ["/images/chaffee/18.jpg", "Restroom"], ["/images/chaffee/19.jpg", "Accessible restroom"], ["/images/chaffee/20.jpg", "Fellowship hall"], ["/images/chaffee/21.jpg", "Covered walkway"]];
   const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');let k=0;
   function show(i){k=(i+P.length)%P.length;im.src=P[k][0];im.alt=P[k][1];cap.textContent=(k+1)+' of '+P.length+': '+P[k][1];}

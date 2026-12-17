@@ -295,6 +295,18 @@ footer{padding:40px var(--gutter) 48px var(--col);font-size:14px;color:var(--ste
   .contact{padding:30px 22px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+body::before{transform:scaleY(var(--vline,1));transform-origin:top}
+.lock::after{transform:scaleX(var(--hline,1));transform-origin:left}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 40px;align-items:center;padding-top:44px;padding-bottom:10px}
+.now h2{font-size:15px;font-weight:700;color:var(--blue);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.now h2::before{content:"";width:9px;height:9px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 4px rgba(47,158,91,.18)}
+.now h3{font-size:24px;margin:0 0 8px}.now h3 a{color:inherit;text-decoration:none}.now h3 a:hover{color:var(--blue);text-decoration:underline}
+.now p{color:var(--steel);font-size:16px;margin:0 0 10px;max-width:52ch}
+.now .now-meta{font-size:14px}
+.now-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.now-pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.now-pics a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:760px){.now{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -333,6 +345,20 @@ footer{padding:40px var(--gutter) 48px var(--col);font-size:14px;color:var(--ste
     </div>
     <figcaption><span id="hcap">Chaffee Road Church of Christ fellowship hall, Jacksonville. Design-build, finished within its 270-day contract time.</span> <button type="button" id="hpause" aria-pressed="false">Pause</button></figcaption>
   </figure>
+
+  <section id="now" class="in now" aria-labelledby="now-h">
+    <div class="now-text">
+      <h2 id="now-h">Now building</h2>
+      <h3><a href="/jobs/keystone/">Keystone Heights High School</a></h3>
+      <p>A new pole barn and greenhouse for the school's career and technical education program, for Clay County District Schools. Work started in November 2026. The old greenhouse is down, the trees are cleared and the new building is laid out.</p>
+      <p class="now-meta">Photos updated December 17, 2026 &nbsp;<a href="/jobs/keystone/">See all 9 photos</a></p>
+    </div>
+    <div class="now-pics">
+      <a href="/jobs/keystone/"><img src="images/keystone/05-t.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Greenhouse demolition complete, site cleared for the new building"></a>
+      <a href="/jobs/keystone/"><img src="images/keystone/07-t.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Tree removal ahead of construction"></a>
+      <a href="/jobs/keystone/"><img src="images/keystone/09-t.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Layout stakes for the new pole barn"></a>
+    </div>
+  </section>
 
   <section id="record" class="in">
     <h2>Our record</h2>
@@ -492,8 +518,8 @@ footer{padding:40px var(--gutter) 48px var(--col);font-size:14px;color:var(--ste
       <div><h3>Address</h3><p class="big" style="font-size:19px;margin:0">5201 County Road 218<br>Middleburg, FL 32068</p><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=5201+County+Road+218+Middleburg+FL+32068">Get directions</a></p></div>
     </div>
     <div class="in subs">
-      <h3>Subcontractors and suppliers</h3>
-      <p>We're always adding to our list of subcontractors and suppliers for upcoming bids. Send your quotes, line card, prequalification information and certificate of insurance to <a href="mailto:office@gsbaileyinc.com">office@gsbaileyinc.com</a>, and include your trade, license number and the counties you work in.</p>
+      <h3><a href="/subcontractors/">Subcontractors and suppliers</a></h3>
+      <p>We're always adding to our list of subcontractors and suppliers for upcoming bids. Send your quotes, line card, prequalification information and certificate of insurance to <a href="mailto:office@gsbaileyinc.com">office@gsbaileyinc.com</a>, and include your trade, license number and the counties you work in. <a href="/subcontractors/">See our insurance requirements and what we need before work starts.</a></p>
     </div>
   </section>
 </main>
@@ -524,5 +550,8 @@ footer{padding:40px var(--gutter) 48px var(--col);font-size:14px;color:var(--ste
 })();
 </script>
 <footer>Gary S. Bailey, Inc. Florida certified building contractors CBC018022 and CBC1270067. D-U-N-S 62-727-4566.</footer>
+<script src="/js/gsap.min.js" defer></script>
+<script src="/js/ScrollTrigger.min.js" defer></script>
+<script src="/js/motion.js" defer></script>
 </body>
 </html>
